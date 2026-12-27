@@ -2,3 +2,6 @@
 *.tmp
 .DS_Store
 .credentials.json
+# Skills synced by the Claude app
+skills/synced/
+skills/.trash/

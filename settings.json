@@ -1,23 +1,17 @@
 {
-  "theme": "dark",
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.sh",
-    "padding": 0
+  "attribution": {
+    "commit": ""
   },
   "permissions": {
     "allow": [
-      "Bash(make:*)",
-      "Bash(cmake:*)",
-      "Bash(ctest:*)",
-      "Bash(gcc:*)",
-      "Bash(g++:*)",
-      "Bash(clang-format:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
       "Bash(git log:*)",
-      "Bash(git show:*)",
-      "Bash(git branch:*)"
+      "Bash(git show:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(git -C * push*)"
     ],
     "deny": [
       "Read(./.env)",
@@ -33,28 +27,18 @@
     ]
   },
   "hooks": {
-    "Notification": [
+    "SessionStart": [
       {
+        "matcher": "startup|resume",
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/notify.sh 'Claude needs your attention'"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/notify.sh 'Task finished'"
+            "command": "GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -o BatchMode=yes -o ConnectTimeout=5' git -C ~/claude-config pull --ff-only --quiet >/dev/null 2>&1 || echo 'Startup sync: git pull failed in ~/claude-config, so the brain may be out of date. Tell the user.'",
+            "timeout": 20,
+            "statusMessage": "Updating the brain..."
           }
         ]
       }
     ]
-  },
-  "attribution": {
-    "commit": ""
   }
 }

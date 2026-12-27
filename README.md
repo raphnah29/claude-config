@@ -5,13 +5,15 @@ Shared Claude Code configuration for Linux and macOS.
 New machine:
 
 ```sh
-# macOS: brew install jq   ·   Linux: sudo apt install jq
 git clone git@github.com:raphnah29/claude-config.git ~/claude-config
 ~/claude-config/install.sh
 ```
 
-Then, in Claude Code: `/update-claude-config` to pull, or `/update-claude-config <change>` to change something and push.
+To sync: `git pull`, then re-run `install.sh` if files were added or removed.
 
-Remote: `git@github.com:raphnah29/claude-config.git`
+Where to write things:
 
-To continue a session on the other machine: `/handoff save <topic>` here, then `/handoff load <topic>` there (files in `handoffs/`).
+- `CLAUDE.md`: general rules, loaded in every conversation.
+- `settings.json`: permissions, enforced by Claude Code.
+- `the_brain/`: one file per topic, read only when needed. `CLAUDE.md` lists the topics.
+- `<project>/CLAUDE.md`: rules for one project only (lives in that project's repo).
