@@ -7,6 +7,8 @@
   - `refacto: ` for a change of architecture that does not change behavior
 - I use Linux and macOS: everything must work on both. If it can't, warn me.
 - Use `~` or `$HOME`, never absolute home paths.
+- Never delete files or data I didn't ask you to delete. If it can't be recovered from git, ask first.
+- Before a big task (new project, new feature, change across several files), make a plan and wait for my OK. Small changes don't need one.
 
 ## The brain
 "The brain" is the folder `~/claude-config/the_brain/`: one short file per topic, shared between my machines through git.
@@ -15,6 +17,7 @@
 - When I say "add it to the brain", save it in the matching topic file. If there is none, create one and add it to the list below.
 - Rules that must apply in every conversation go in this file (`~/claude-config/CLAUDE.md`), not behind a link.
 - When I correct you or repeat an instruction, offer to add it to the brain.
+- Save my general preferences in the brain, not in your local memory: local memory stays on one machine.
 - Never put secrets or personal data in it.
 
 Topics:
