@@ -16,4 +16,5 @@ Where to write things:
 - `CLAUDE.md`: general rules, loaded in every conversation.
 - `settings.json`: permissions, enforced by Claude Code.
 - `the_brain/`: one file per topic, read only when needed. `CLAUDE.md` lists the topics.
+- `the_brain/cross-platform.md`: macOS/Linux differences, and an Inbox of tasks for the other system (shown at startup by `startup.sh`).
 - `<project>/CLAUDE.md`: rules for one project only (lives in that project's repo).

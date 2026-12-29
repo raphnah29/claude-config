@@ -33,12 +33,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -o BatchMode=yes -o ConnectTimeout=5' git -C ~/claude-config pull --ff-only --quiet >/dev/null 2>&1 || echo 'Startup sync: git pull failed in ~/claude-config, so the brain may be out of date. Tell the user.'",
+            "command": "bash ~/claude-config/startup.sh",
             "timeout": 20,
             "statusMessage": "Updating the brain..."
           }
         ]
       }
     ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/claude-config/statusline.sh",
+    "padding": 0
   }
 }

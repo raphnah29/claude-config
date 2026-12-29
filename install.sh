@@ -29,3 +29,19 @@ for f in "${ITEMS[@]}"; do
   ln -s "$src" "$dst"
   echo "linked $dst -> $src"
 done
+
+# Check the tools the config needs. Installs nothing: prints the command to run.
+case "$(uname -s)" in
+  Darwin) pm="brew install" ;;
+  Linux) pm="sudo apt install" ;;
+  *) pm="install" ;;
+esac
+missing=0
+for tool in git jq; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "missing: $tool (run: $pm $tool)"
+    missing=1
+  fi
+done
+[ "$missing" = 0 ] && echo "all needed tools are installed"
+exit 0

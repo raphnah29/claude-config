@@ -22,3 +22,10 @@
 
 Topics:
 - `ideas.md`: my general ideas (notes, not rules). Read it only when I ask about ideas.
+- `cross-platform.md`: macOS/Linux differences, and an Inbox of tasks for the other system. Read it before installing or scripting something.
+
+## Cross-platform inbox
+The Inbox in `the_brain/cross-platform.md` passes tasks between my macOS and Linux machines.
+- When a change you make needs a manual step on the other system (install a tool, re-run `install.sh`...), add a line tagged `[linux]` or `[macos]` with the date.
+- At startup, the hook lists the tasks for this system: tell me and offer to do them. Never do them without my OK.
+- Once a task is done, delete its line. Only delete lines tagged for the current system.
